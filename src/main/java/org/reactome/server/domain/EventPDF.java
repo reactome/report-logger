@@ -1,5 +1,7 @@
 package org.reactome.server.domain;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
@@ -34,6 +36,7 @@ public class EventPDF implements Serializable {
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    @CreationTimestamp
     private Date created;
 
     @OneToOne(fetch = FetchType.EAGER)
